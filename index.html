@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NetDetective Lab is an interactive network learning project by Clinton T. Makitla">
+    <meta name="theme-color" content="#070b14">
+    <title>NetDetective Lab | Network Investigation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="lessons.css">
+    <script src="script.js" defer></script>
+    <script src="lesson-data.js" defer></script>
+    <script src="lessons.js" defer></script>
+    <script src="auth.js" defer></script>
+</head>
+<body>
+<!-- Main container holding the whole app -->
+<div class="app">
+
+    <!-- SIDEBAR (becomes a bottom tab bar on phones) -->
+    <aside class="sidebar">
+        <a class="brand" href="#dashboard">
+            <span class="brand-icon">🔐</span>
+            <span class="brand-text">NET<span class="accent">DETECTIVE</span><small>LEARNING LAB</small></span>
+        </a>
+
+        <p class="nav-label">INVESTIGATION HQ</p>
+        <nav id="mainNav">
+            <a class="nav-link" href="#dashboard" data-view="dashboard"><span class="nav-ico">🏠</span><span class="nav-text">Dashboard</span></a>
+            <a class="nav-link" href="#lessons" data-view="lessons"><span class="nav-ico">🎬</span><span class="nav-text"><span class="long">Video Lessons</span><span class="short">Learn</span></span></a>
+            <a class="nav-link" href="#cases" data-view="cases"><span class="nav-ico">🔎</span><span class="nav-text"><span class="long">Case Files</span><span class="short">Cases</span></span></a>
+            <a class="nav-link" href="#lab" data-view="lab"><span class="nav-ico">🧪</span><span class="nav-text"><span class="long">Network Lab</span><span class="short">Lab</span></span></a>
+            <a class="nav-link" href="#subnet" data-view="subnet"><span class="nav-ico">🧮</span><span class="nav-text"><span class="long">Subnetting</span><span class="short">Subnets</span></span></a>
+            <a class="nav-link" href="#protocols" data-view="protocols"><span class="nav-ico">📡</span><span class="nav-text">Protocols</span></a>
+            <a class="nav-link" href="#exam" data-view="exam"><span class="nav-ico">📝</span><span class="nav-text">Exam</span></a>
+            <a class="nav-link" href="#badges" data-view="badges"><span class="nav-ico">🏅</span><span class="nav-text">Badges</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="status-row"><span class="online-dot"></span><span>LAB SYSTEM ONLINE</span></div>
+            <p>STUDENT TRAINING ENVIRONMENT</p>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+        <header class="topbar">
+            <div class="topbar-left">
+                <a class="mobile-brand" href="#dashboard">🔐 NET<span class="accent">DETECTIVE</span></a>
+                <p class="eyebrow" id="topEyebrow">STUDENT WORKSPACE / NETWORKING</p>
+                <h2 id="topTitle">Investigation Center</h2>
+            </div>
+            <div class="profile">
+                <div class="level-box">
+                    <div class="level-row"><span id="rankName">Junior Analyst</span><b id="levelNum">LVL 1</b></div>
+                    <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+                    <small id="xpText">0 / 300 XP</small>
+                </div>
+                <div class="avatar">🕵️</div>
+            </div>
+        </header>
+
+        <!-- ================= DASHBOARD ================= -->
+        <section class="view" id="view-dashboard">
+            <div class="hero panel">
+                <canvas id="heroCanvas" aria-hidden="true"></canvas>
+                <div class="hero-content">
+                    <p class="eyebrow">YOUR NEXT MISSION STARTS HERE</p>
+                    <h1>Stop memorizing.<br>Start <span class="grad">investigating.</span></h1>
+                    <p class="hero-description" id="welcomeText"></p>
+                    <div class="btn-row">
+                        <button class="btn btn-primary" id="resumeBtn" type="button">Resume investigation</button>
+                        <button class="btn btn-ghost" type="button" data-go="lab">Open Network Lab</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kpi-grid" id="kpiGrid"></div>
+
+            <div class="panel-grid">
+                <article class="panel">
+                    <header class="panel-head"><h3>Learning progress</h3><span class="chip" id="levelChip"></span></header>
+                    <div id="progressPanel"></div>
+                </article>
+                <article class="panel">
+                    <header class="panel-head"><h3>Daily missions</h3><span class="chip" id="missionChip"></span></header>
+                    <ul class="mission-list" id="missionList"></ul>
+                </article>
+                <article class="panel">
+                    <header class="panel-head"><h3>Revision radar</h3><span class="chip">AI-style hints</span></header>
+                    <div id="weakPanel"></div>
+                </article>
+            </div>
+
+            <article class="panel">
+                <header class="panel-head"><h3>Latest badges</h3><a href="#badges" class="link-sm">View all →</a></header>
+                <div class="badge-strip" id="recentBadges"></div>
+            </article>
+        </section>
+
+        <!-- ================= CASE FILES ================= -->
+        <section class="view" id="view-cases"><div id="caseHost"></div></section>
+
+        <!-- ================= NETWORK LAB ================= -->
+        <section class="view" id="view-lab">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">EXPERIMENT SAFELY</p>
+                    <h2>Build, break and fix a network</h2>
+                    <p class="lead">Drag devices, connect them, change IP settings and ping. Everything is simulated, so you cannot break anything real.</p>
+                </div>
+                <div class="btn-row">
+                    <button class="btn btn-ghost btn-sm" type="button" data-preset="starter">Starter network</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-preset="broken">🛠 Broken network</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-preset="empty">Clear</button>
+                </div>
+            </div>
+
+            <div class="lab-grid">
+                <article class="panel lab-canvas-panel">
+                    <div class="lab-toolbar">
+                        <button class="btn btn-ghost btn-sm" type="button" data-add="pc">🖥️ PC</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-add="switch">🔀 Switch</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-add="router">🌐 Router</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-add="server">🗄️ Server</button>
+                        <span class="toolbar-gap"></span>
+                        <button class="btn btn-ghost btn-sm" type="button" id="linkMode">🔗 Link</button>
+                        <button class="btn btn-ghost btn-sm danger" type="button" id="delSel">🗑 Delete</button>
+                    </div>
+                    <svg id="labSvg" viewBox="0 0 640 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Network lab canvas">
+                        <g id="linkLayer"></g>
+                        <g id="nodeLayer"></g>
+                        <g id="packetLayer"></g>
+                    </svg>
+                    <p class="hint-line" id="labHint"></p>
+                </article>
+
+                <div class="lab-side">
+                    <article class="panel" id="cfgPanel"></article>
+                    <article class="panel">
+                        <header class="panel-head"><h3>Ping console</h3><button class="link-btn" type="button" id="clearLog">Clear</button></header>
+                        <div class="ping-form">
+                            <select id="pingSrc" aria-label="Ping from"></select>
+                            <input id="pingDst" type="text" inputmode="decimal" placeholder="Target IP e.g. 10.0.0.10" list="ipList" autocomplete="off">
+                            <datalist id="ipList"></datalist>
+                            <button class="btn btn-primary btn-sm" type="button" id="pingBtn">Ping</button>
+                        </div>
+                        <div class="terminal log" id="pingLog" aria-live="polite"></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SUBNETTING ARENA ================= -->
+        <section class="view" id="view-subnet">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">IP ADDRESSING TRAINING</p>
+                    <h2>Subnetting arena</h2>
+                    <p class="lead">Every puzzle ends with a step-by-step explanation, so wrong answers still teach you something.</p>
+                </div>
+            </div>
+            <div class="subnet-grid">
+                <article class="panel" id="subnetCard"></article>
+                <aside class="panel" id="subnetSide"></aside>
+            </div>
+        </section>
+
+        <!-- ================= PROTOCOL LAB ================= -->
+        <section class="view" id="view-protocols">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">KNOW YOUR NETWORK</p>
+                    <h2>Protocol lab</h2>
+                    <p class="lead">Step through real conversations between devices, then switch on a failure to see what breaks.</p>
+                </div>
+            </div>
+            <div class="tabs" id="protoTabs"></div>
+            <div id="protoBody"></div>
+        </section>
+
+        <!-- ================= EXAM CHALLENGE ================= -->
+        <section class="view" id="view-exam"><div id="examBody"></div></section>
+
+        <!-- ================= VIDEO LESSONS ================= -->
+        <section class="view" id="view-lessons"><div id="lessonHost"></div></section>
+
+        <!-- ================= BADGES ================= -->
+        <section class="view" id="view-badges"><div id="badgeHost"></div></section>
+
+        <!-- FOOTER -->
+        <footer class="site-footer">
+            <div class="footer-grid">
+                <div>
+                    <h3>NET<span class="accent">DETECTIVE</span> LAB</h3>
+                    <p>An interactive networking study project that helps students practise networking concepts through investigations, simulations and challenges.</p>
+                </div>
+                <div>
+                    <h3>Project creator</h3>
+                    <p><strong>Clinton T. Makitla</strong></p>
+                    <p>Diploma Computer Science</p>
+                    <p>Tshwane University of Technology (TUT)</p>
+                    <p>Phone: <a href="tel:0829785611">+27829785611</a></p>
+                </div>
+                <div>
+                    <h3>Academic reference</h3>
+                    <p>CFB115D - Computing Fundamentals B</p>
+                    <p><a href="http://www.tut.ac.za/" target="_blank" rel="noopener noreferrer">Official TUT website</a></p>
+                    <p>Use your current lecturer notes and official study materials to confirm the prescribed syllabus.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Clinton T. Makitla &bull; NetDetective Lab</p>
+                <p>Independent educational project &bull; Not officially affiliated with TUT</p>
+                <p>Simulated learning exercises only &ndash; not a real network scanner.</p>
+            </div>
+        </footer>
+    </main>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+</body>
+</html>

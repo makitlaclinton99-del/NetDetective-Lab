@@ -1,0 +1,14 @@
+{
+  "name": "netdetective-lab",
+  "version": "2.0.0",
+  "description": "NetDetective Lab: interactive networking and cybersecurity learning platform with accounts and AI video lessons",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
