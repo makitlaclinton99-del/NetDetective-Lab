@@ -6,6 +6,22 @@ NetDetective Lab is an interactive computer networking learning platform designe
 
 The project aims to make networking education more engaging by combining structured learning materials, narrated lessons, practical examples and checkpoint questions.
 
+Problem Statement
+
+Computer networking is an important part of computing education, but understanding networking concepts can be challenging for students, particularly beginners.
+
+Students may struggle with technical terminology, abstract concepts and traditional learning approaches that often require them to memorise information without fully understanding how it works.
+
+There is a need for a more engaging learning experience that helps students move beyond memorisation towards actual understanding.
+
+Our Solution
+
+NetDetective Lab addresses this challenge through an interactive computer networking learning platform that combines structured lessons, narrated explanations, detective-style learning experiences and educational activities.
+
+Instead of simply presenting information, the platform encourages students to investigate concepts, explore examples, test their understanding through checkpoint questions and receive additional explanations when they encounter difficulties.
+
+By combining guided learning with AI-assisted support, NetDetective Lab aims to make computer networking more accessible, engaging and easier to understand, especially for students who are new to the subject.
+
 Features
 
 1. User Authentication
@@ -67,7 +83,7 @@ Running the Application
 
 4. Open your browser and visit:
    
-   "http://localhost:3000"
+   http://localhost:3000
 
 Note: Opening "index.html" directly also works in guest mode, but account functionality requires the Node.js server.
 
