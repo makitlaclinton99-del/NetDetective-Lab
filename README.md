@@ -1,26 +1,146 @@
-# NetDetective Lab (with accounts and AI video lessons)
+NetDetective Lab
 
-## Run it
-Requires Node.js 18 or newer. There is nothing to install.
+Investigate. Experiment. Understand.
 
-    node server.js
+NetDetective Lab is an interactive computer networking learning platform designed to help students understand networking concepts through guided lessons, detective-style learning experiences and interactive educational activities.
 
-Then open http://localhost:3000. Opening index.html by double-click still works, but only as a guest (no accounts).
+The project aims to make networking education more engaging by combining structured learning materials, narrated lessons, practical examples and checkpoint questions.
 
-## What was added (your original style.css and script.js are unchanged)
-- auth.js / auth.css: login, registration (name, email, password, confirm), show/hide password, clear errors, logout, password reset.
-- lesson-data.js / lessons.js / lessons.css: "Video Lessons" with a learning path, animated lessons, narrated captions, pause/replay, "I don't understand" (Grade 12 re-explanation), more examples, checkpoint questions, streaks and badges.
-- server.js: the backend. Passwords are hashed with scrypt (never stored in plain text), sessions use HttpOnly cookies, CSRF checks, rate limits, security headers.
-- index.html: only additive lines (stylesheets, scripts, one nav link, one empty section).
+Features
 
-## Settings (environment variables, all optional)
-- PORT, HOST, DATA_DIR: where it listens and where accounts are stored (db.json).
-- RESEND_API_KEY and MAIL_FROM: send real password-reset emails. Without them the reset link is printed in the server console.
-- ANTHROPIC_API_KEY: turns on live AI answers to typed questions. Without it the tutor answers from the course material.
-- DEV_SHOW_RESET_LINK=1: testing only, shows the reset link on screen.
+1. User Authentication
 
-## Honest limits
-- Accounts live in a JSON file: fine for a class project, not for thousands of users.
-- XP and progress are reported by the browser, so a determined student could edit them. Do not use them for real marks.
-- Put the site behind HTTPS before real use (set BASE_URL and TRUST_PROXY).
-- Remove the phone number in the footer before publishing.
+- User registration with name, email and password.
+- Login and logout functionality.
+- Show/hide password feature.
+- Password reset functionality.
+- Input validation and error handling.
+
+2. Interactive Video Lessons
+
+- Structured networking learning path.
+- Animated educational lessons.
+- Narrated captions.
+- Pause and replay functionality.
+- Grade 12-level explanations through the "I don't understand" feature.
+- Additional examples to improve understanding.
+- Checkpoint questions.
+- Learning streaks and badges.
+
+3. AI-Assisted Learning
+
+- AI-powered answers to typed questions when an Anthropic API key is configured.
+- Course-material-based answers when live AI functionality is unavailable.
+- Additional explanations to help students understand difficult concepts.
+
+Technologies Used
+
+Technology| Purpose
+HTML5| Application structure
+CSS3| Styling and interface design
+JavaScript| Frontend functionality
+Node.js| Backend server
+JSON| Account data storage
+Anthropic API| Live AI answers (optional)
+Resend API| Password-reset emails (optional)
+
+Getting Started
+
+Requirements
+
+- Node.js version 18 or newer.
+- A modern web browser.
+
+There are no additional dependencies to install for the current project.
+
+Running the Application
+
+1. Clone the repository:
+   
+   git clone YOUR_REPOSITORY_URL
+
+2. Open the project folder.
+
+3. Start the server:
+   
+   node server.js
+
+4. Open your browser and visit:
+   
+   "http://localhost:3000"
+
+Note: Opening "index.html" directly also works in guest mode, but account functionality requires the Node.js server.
+
+Configuration
+
+The following environment variables are optional:
+
+Variable| Purpose
+"PORT"| Server port
+"HOST"| Server host
+"DATA_DIR"| Directory where account data is stored
+"RESEND_API_KEY"| Enables real password-reset emails
+"MAIL_FROM"| Sender email address
+"ANTHROPIC_API_KEY"| Enables live AI answers
+"DEV_SHOW_RESET_LINK=1"| Displays reset links for testing only
+
+Without email configuration, password-reset links are printed in the server console.
+
+Without an Anthropic API key, the tutor answers using the available course material.
+
+Security Implementation
+
+The backend includes several security measures:
+
+- Password hashing using Node.js "scrypt".
+- Passwords are never stored in plain text.
+- HttpOnly session cookies.
+- CSRF protection.
+- Rate limiting.
+- Security headers.
+
+Current Limitations
+
+NetDetective Lab is an educational project and has some limitations:
+
+- User accounts are stored in a JSON file ("db.json"). This is suitable for a class project but is not designed for thousands of users.
+- XP and learning progress are reported by the browser and can potentially be manipulated.
+- XP and progress should not be used for official academic marks.
+- HTTPS should be configured before real-world deployment.
+- "BASE_URL" and "TRUST_PROXY" should be configured appropriately when deploying behind a trusted HTTPS proxy.
+- The phone number in the footer should be removed before public release.
+
+AI-Assisted Development
+
+AI tools were used during the development of NetDetective Lab to support:
+
+- Code development and implementation.
+- Debugging and troubleshooting.
+- Problem-solving.
+- Understanding programming concepts.
+- Exploring and improving application features.
+
+Tools used:
+
+- Claude
+- ChatGPT
+
+The development process involved personal learning, experimentation, implementation and AI-assisted guidance.
+
+The developer remains responsible for understanding, testing and maintaining the application.
+
+Project Purpose
+
+NetDetective Lab was created from an interest in making computer networking easier and more engaging for students.
+
+The goal is to turn networking concepts from something students simply memorise into something they can investigate, experiment with and understand.
+
+This project is also part of my journey as a Computer Science student, where I am developing practical programming skills and learning how to turn ideas into working software.
+
+Developer
+
+Developed by a first-year Computer Science student.
+
+---
+
+NetDetective Lab — Investigate. Experiment. Understand.
