@@ -1,4 +1,4 @@
-# 🔐 NetDetective Lab
+# NetDetective Lab
 
 **Investigate. Experiment. Understand.**
 
@@ -20,7 +20,7 @@ NetDetective Lab flips that. Students investigate a concept, see it animated, he
 
 ## Features
 
-### 🎬 AI Video Lessons
+###  AI Video Lessons
 Each lesson is split into short parts and follows the same loop: a friendly hook, then a university-level lecture, then a check for understanding.
 
 - **Animated diagrams** that highlight the concept as it's explained (for example, the seven OSI layers)
@@ -31,7 +31,7 @@ Each lesson is split into short parts and follows the same loop: a friendly hook
 - **Ask the lecturer**: type your own question. With an Anthropic API key you get live AI answers; without one, the tutor answers from the course material
 - **Checkpoint questions** with instant feedback, XP rewards, and a re-teach when you get it wrong
 
-### 🗺️ Game-style learning path
+### Game-style learning path
 Lessons are laid out as a path of levels with XP, streaks and progress per lesson:
 
 - The OSI Model and Encapsulation
@@ -40,7 +40,7 @@ Lessons are laid out as a path of levels with XP, streaks and progress per lesso
 - DHCP: Automatic Network Configuration
 - TCP: Reliable Delivery and Attacks
 
-### 🕵️ Investigation Center
+### Investigation Center
 A dashboard with XP and levels, cases solved, exam best score, badges, daily missions and a revision radar that points to weak spots. Alongside the video lessons you'll find:
 
 | Module | What it is |
@@ -52,7 +52,7 @@ A dashboard with XP and levels, cases solved, exam best score, badges, daily mis
 | **Exam** | Timed and untimed exam challenges |
 | **Badges** | Achievements to collect as you progress |
 
-### 🔒 Accounts that follow you
+###  Accounts that follow you
 - Register with name, email and password, with a **live password-strength meter** and rule checklist
 - Log in, log out, show/hide password, and **password reset**
 - Confirm-password matching and clear validation errors
